@@ -22,7 +22,6 @@ kafka-scripts = "sentry_kafka_management.cli:main"
 [dependency-groups]
 dev = [
   "pytest>=8.1.2",
-  "sentry_devenv>=1.22.2",
   "mypy>=1.17.1",
   "devservices>=1.2.1",
   "prek>=0.5.10",
@@ -117,10 +116,6 @@ ignore = [
     "PLE0237", "PLE0302",
 ]
 
-[tool.ruff.lint.isort]
-# The repository's devenv/ directory hides the sentry-devenv package of the same name.
-known-third-party = ["devenv"]
-
 [tool.ruff.lint.flake8-annotations]
 suppress-dummy-args = true
 suppress-none-returning = true
@@ -138,8 +133,4 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = "yaml"
-ignore_missing_imports = true
-
-[[tool.mypy.overrides]]
-module = "devenv.*"
 ignore_missing_imports = true
