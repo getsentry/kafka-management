@@ -7,7 +7,6 @@ install-prek-hook:
 	uv run --locked prek install --prepare-hooks -f
 
 install-dev:
-	devenv sync
 	uv sync --locked --group dev
 	$(MAKE) install-prek-hook
 
