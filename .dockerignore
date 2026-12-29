@@ -67,5 +67,4 @@ htmlcov/
 devenv/
 devservices/
 tests/
-uv.lock
 .pre-commit-config.yaml

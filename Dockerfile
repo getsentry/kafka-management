@@ -18,18 +18,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install uv
-RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
-    pip install --no-cache-dir uv
+COPY --from=ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /uvx /usr/local/bin/
+# Install into the image's Python instead of a .venv
+ENV UV_PROJECT_ENVIRONMENT=/usr/local
 
-# Install Python dependencies declared in pyproject.toml
-COPY pyproject.toml pyproject.toml
-RUN uv pip install --system -r pyproject.toml
+# Install Python dependencies from uv.lock
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project
 
 # Copy application source (owned by non-root user)
 COPY --chown=kafka_mgmt:kafka_mgmt sentry_kafka_management/ sentry_kafka_management/
 
 # Install the package
-RUN uv pip install --system --no-deps .
+RUN uv sync --locked --no-dev --no-editable
 
 # Ensure workspace ownership
 RUN chown -R kafka_mgmt:kafka_mgmt /app
